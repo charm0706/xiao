@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050715">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="一片藏在宇宙星云里的回忆，送给最重要的朋友。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="回忆星云">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>我们之间的回忆</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23ffe8c2'/%3E%3Cstop offset='1' stop-color='%239985d7' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306091a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)' opacity='.65'/%3E%3Cpath d='M32 12l2.6 17.4L52 32l-17.4 2.6L32 52l-2.6-17.4L12 32l17.4-2.6z' fill='%23fff6dd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="space" aria-hidden="true">
+    <div class="space__base"></div>
+    <div class="space__nebula space__nebula--violet"></div>
+    <div class="space__nebula space__nebula--blue"></div>
+    <div class="space__nebula space__nebula--rose"></div>
+    <div class="space__aurora"></div>
+    <canvas class="space__stars" id="starCanvas"></canvas>
+    <div class="space__grain"></div>
+    <div class="space__vignette"></div>
+  </div>
+
+  <main id="app" class="app">
+    <!-- 第 1 页 · 入场封面 -->
+    <section class="view cover" id="coverView" aria-labelledby="coverTitle">
+      <div class="cover__aura" aria-hidden="true"></div>
+      <div class="cover__orbits" aria-hidden="true">
+        <span class="cover__orbit cover__orbit--outer"></span>
+        <span class="cover__orbit cover__orbit--inner"></span>
+        <span class="cover__orbit-star cover__orbit-star--one"></span>
+        <span class="cover__orbit-star cover__orbit-star--two"></span>
+      </div>
+
+      <div class="cover__content">
+        <p class="cover__kicker" id="coverKicker">
+          <span class="cover__kicker-line" aria-hidden="true"></span>
+          <span>A LITTLE UNIVERSE FOR YOU</span>
+          <span class="cover__kicker-line" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="cover__title" id="coverTitle">我们之间的回忆</h1>
+        <p class="cover__subtitle" id="coverSubtitle">把散落在时光里的星光，收进同一片宇宙</p>
+
+        <button class="enter-button" id="enterButton" type="button">
+          <span class="enter-button__halo" aria-hidden="true"></span>
+          <span class="enter-button__star" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.8c.65 5.3 3.9 8.55 9.2 9.2-5.3.65-8.55 3.9-9.2 9.2-.65-5.3-3.9-8.55-9.2-9.2 5.3-.65 8.55-3.9 9.2-9.2Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="enter-button__label" id="enterButtonLabel">开启回忆</span>
+        </button>
+
+        <p class="cover__note">请慢慢走进这片只属于我们的星云</p>
+      </div>
+
+      <p class="cover__signature" aria-hidden="true">MEMORY ARCHIVE · STARDUST</p>
+      <div class="cover__scroll-cue" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- 第 2 页 · 星云照片总览 -->
+    <section class="view galaxy" id="galaxyView" aria-labelledby="galaxyTitle" aria-hidden="true">
+      <header class="galaxy__topbar">
+        <div class="galaxy__identity">
+          <p class="galaxy__eyebrow">OUR LITTLE UNIVERSE</p>
+          <h2 class="galaxy__title" id="galaxyTitle">我们之间的回忆</h2>
+        </div>
+        <p class="galaxy__count" aria-live="polite">
+          <span id="memoryCount">12</span>
+          <span class="galaxy__count-label">段回忆</span>
+        </p>
+      </header>
+
+      <div class="galaxy__viewport" id="galaxyViewport" role="region" tabindex="-1" aria-label="可缩放、可拖动的回忆星云">
+        <div class="galaxy__stage" id="galaxyStage">
+          <div class="galaxy__art" id="galaxyArt" aria-hidden="true">
+            <span class="galaxy__haze galaxy__haze--wide"></span>
+            <span class="galaxy__haze galaxy__haze--tall"></span>
+            <span class="galaxy__disc"></span>
+            <svg class="galaxy__spirals" id="spiralSvg" viewBox="0 0 1280 1280" focusable="false" aria-hidden="true"></svg>
+            <div class="galaxy__dust" id="galaxyDust"></div>
+            <span class="galaxy__core">
+              <span class="galaxy__core-halo"></span>
+              <span class="galaxy__core-star"></span>
+            </span>
+            <span class="galaxy__ring galaxy__ring--one"></span>
+            <span class="galaxy__ring galaxy__ring--two"></span>
+          </div>
+          <div class="galaxy__photos" id="photoLayer"></div>
+        </div>
+
+        <div class="galaxy__edge" aria-hidden="true"></div>
+
+        <div class="galaxy__empty" id="galaxyEmpty" hidden>
+          <span class="galaxy__empty-star" aria-hidden="true">✦</span>
+          <p>星云还在等待第一段回忆</p>
+        </div>
+
+        <div class="zoom-controls" aria-label="星云视图控制">
+          <button class="zoom-button" id="zoomIn" type="button" aria-label="放大星云" title="放大">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="zoom-button" id="zoomOut" type="button" aria-label="缩小星云" title="缩小">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="zoom-button zoom-button--fit" id="zoomFit" type="button" aria-label="回到星云全景" title="回到全景">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </button>
+        </div>
+
+        <footer class="galaxy__footer">
+          <p class="galaxy__hint galaxy__hint--touch">
+            <span class="galaxy__hint-dot" aria-hidden="true"></span>
+            双指缩放 · 拖动漫游 · 轻点照片
+          </p>
+          <p class="galaxy__hint galaxy__hint--mouse">
+            <span class="galaxy__hint-dot" aria-hidden="true"></span>
+            滚轮缩放 · 拖动漫游 · 点击照片
+          </p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 第 3 页 · 单张回忆详情 -->
+    <section class="view detail" id="detailView" tabindex="-1" aria-label="回忆详情" aria-hidden="true">
+      <div class="detail__glow" aria-hidden="true"></div>
+      <div class="detail__scroll" id="detailScroll">
+        <div class="detail__inner">
+          <header class="detail__topbar">
+            <button class="detail__back" id="detailBack" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>返回星云</span>
+            </button>
+            <p class="detail__counter" aria-hidden="true">
+              <span id="detailCounterCurrent">01</span>
+              <span class="detail__counter-sep">/</span>
+              <span id="detailCounterTotal">12</span>
+            </p>
+          </header>
+
+          <article class="detail__memory">
+            <figure class="detail__figure">
+              <div class="detail__media" id="detailMedia"></div>
+              <figcaption class="detail__caption-card">
+                <div class="detail__caption-head">
+                  <span class="detail__date" id="detailDate">待填写时间</span>
+                  <span class="detail__index" id="detailIndex">MEMORY 01</span>
+                </div>
+                <h2 class="detail__title" id="detailTitle" hidden></h2>
+                <div class="detail__caption" id="detailCaption">待填写配文</div>
+                <span class="detail__caption-ornament" aria-hidden="true">✦</span>
+              </figcaption>
+            </figure>
+
+            <nav class="detail__nav" aria-label="翻看回忆">
+              <button class="detail__nav-button" id="prevMemory" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>上一段</span>
+              </button>
+              <span class="detail__nav-ornament" aria-hidden="true">· ✦ ·</span>
+              <button class="detail__nav-button" id="nextMemory" type="button">
+                <span>下一段</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </nav>
+            <p class="detail__swipe-hint">左右轻扫，翻看上一段或下一段</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 星光穿越过渡 -->
+  <div class="warp" id="warp" aria-hidden="true">
+    <div class="warp__flash"></div>
+    <div class="warp__streaks" id="warpStreaks"></div>
+    <div class="warp__bloom"></div>
+  </div>
+
+  <div class="boot-veil" id="bootVeil" aria-hidden="true"></div>
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这片星云需要 JavaScript 才能缓缓亮起，请开启后再来看看。</div>
+  </noscript>
+
+  <script src="assets/js/photos.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
