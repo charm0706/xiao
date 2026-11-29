@@ -35,7 +35,7 @@
 
 window.MEMORY_CONFIG = {
   site: {
-    title: "有关于你的回忆",
+    title: "罗宵宵的宇宙",
     subtitle: "把散落在时光里的星光，收进同一片宇宙",
     enterLabel: "开启回忆",
     kicker: "A LITTLE UNIVERSE FOR YOU",
