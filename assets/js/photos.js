@@ -301,7 +301,7 @@ window.MEMORY_CONFIG = {
       title: "抄手",
       caption: "这一天陪宵宵上课，概率论。然后吃了抄手",
       date: "2026.9.23",
-      angle: 180,
+      angle: 10,
       radius: 660,
       alt: "",
       hidden: false,
